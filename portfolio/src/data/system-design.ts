@@ -54,7 +54,7 @@ export interface Leg {
 }
 
 /** Aula em que parei: o avião estaciona aqui. Precisa ser o nome de uma aula do módulo "current". */
-export const currentLesson = "Consumidores";
+export const currentLesson = "Limites de Escala de Filas";
 
 export const systemDesignPage = {
   title: "System Design",
