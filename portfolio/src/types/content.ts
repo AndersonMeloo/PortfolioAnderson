@@ -35,6 +35,8 @@ export interface Profile {
   name: string;
   initials: string;
   role: string;
+  /** Posicionamento completo (title, meta description e Open Graph). */
+  positioning: string;
   /** Linha 1 e 2 do título da hero (linha 2 = `highlight` sublinhado + `trail`). */
   headline: { intro: string; highlight: string; trail: string };
   subtitle: string;
@@ -70,7 +72,8 @@ export interface Project {
   summary: string;
   features: ProjectFeature[];
   tech: string[];
-  image: { src: string; alt: string };
+  /** Print do projeto. Sem imagem, o card mostra só a lista de blocos. */
+  image?: { src: string; alt: string };
   links: { code?: string; live?: string };
   /** Aparece na pilha de pastas; os demais vão para a lista. */
   featured: boolean;

@@ -54,9 +54,11 @@ export function ProjectFolder({ project, index }: { project: Project; index: num
                   <span className="text-[11px] font-bold text-black/50">{project.name}</span>
                 </div>
                 <div className="rounded-b-[6px] border border-t-0 border-white/60 bg-white/60 p-6 backdrop-blur-xl backdrop-saturate-150">
-                  <div className="relative mb-5 aspect-[16/7] max-h-[24dvh] w-full overflow-hidden rounded-[4px] bg-[#eef0f4] max-md:hidden">
-                    <Image src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1100px) 540px, 50vw" className="object-cover" />
-                  </div>
+                  {project.image && (
+                    <div className="relative mb-5 aspect-[16/7] max-h-[24dvh] w-full overflow-hidden rounded-[4px] bg-[#eef0f4] max-md:hidden">
+                      <Image src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1100px) 540px, 50vw" className="object-cover" />
+                    </div>
+                  )}
                   <ul className="space-y-4">
                     {project.features.map((f) => (
                       <li key={f.title}>

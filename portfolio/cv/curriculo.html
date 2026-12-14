@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Anderson Rodrigues de Melo — Software Engineer</title>
+    <!--
+      Arquivo-fonte do currículo. Texto selecionável e uma única coluna, para passar em ATS.
+      Para gerar o PDF em public/: node scripts/build-cv.mjs
+      Mantém o layout do PDF anterior: mesma ordem de seções, mesma família de fonte e as
+      mesmas cores. Ao editar, confira se continua cabendo em UMA página.
+    -->
+    <style>
+      @page { size: A4; margin: 12mm 13mm; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: Calibri, Carlito, "Segoe UI", system-ui, sans-serif;
+        font-size: 9.1pt;
+        line-height: 1.32;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      h1 { font-size: 19pt; font-weight: 700; margin: 0; letter-spacing: -0.2pt; }
+      .role { font-size: 10pt; font-weight: 700; margin: 1pt 0 3pt; }
+      .contact { font-size: 8.4pt; color: #333; }
+      .contact span { white-space: nowrap; }
+      h2 {
+        font-size: 9.6pt; font-weight: 700; text-transform: uppercase;
+        margin: 9pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 0.8pt solid #000;
+      }
+      p { margin: 0 0 2pt; text-align: justify; }
+      .entry { margin-top: 5pt; }
+      .entry:first-of-type { margin-top: 2pt; }
+      .line { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+      .title { font-weight: 700; }
+      .date { font-size: 8.6pt; white-space: nowrap; }
+      .org { font-style: italic; color: #333; font-size: 8.8pt; margin-bottom: 1.5pt; }
+      ul { margin: 1pt 0 0; padding-left: 11pt; }
+      li { margin-bottom: 1pt; text-align: justify; }
+      li::marker { font-size: 7pt; }
+      .proj { margin-top: 4pt; }
+      .proj p { margin: 0; }
+      .tag { font-weight: 700; }
+      .tech { color: #222; }
+      .url { white-space: nowrap; }
+      .skills p { margin-bottom: 1.5pt; }
+      .site { margin-top: 8pt; font-size: 8.4pt; color: #333; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <h1>Anderson Rodrigues de Melo</h1>
+    <div class="role">Software Engineer | IA aplicada, LLMs e Arquitetura de Sistemas</div>
+    <div class="contact">
+      <span>Guarulhos, São Paulo, Brasil</span> &nbsp;|&nbsp; <span>(11) 98873-0794</span> &nbsp;|&nbsp;
+      <span>andersonrodriguesmelo@hotmail.com</span><br />
+      <span>linkedin.com/in/andersonrodriguesmelo</span> &nbsp;|&nbsp; <span>github.com/AndersonMeloo</span> &nbsp;|&nbsp;
+      <span>andersonrmelo.com.br</span>
+    </div>
+
+    <h2>Resumo Profissional</h2>
+    <p>
+      Software Engineer com experiência em produção, da modelagem de dados à interface, com foco em IA aplicada, System Design e nas regras
+      de negócio de cada sistema. Como Supervisor Técnico de Desenvolvimento Front-End, levanto requisitos com clientes, traduzo-os em
+      decisões de arquitetura e lidero a equipe. Integro LLMs a produtos reais e uso Claude Code no fluxo do time.
+    </p>
+
+    <h2>Experiência Profissional</h2>
+    <div class="entry">
+      <div class="line">
+        <span class="title">Supervisor Técnico de Desenvolvimento Front-End</span><span class="date">05/2026 – Atual</span>
+      </div>
+      <div class="org">Yaslip — Guarulhos, São Paulo</div>
+      <ul>
+        <li>Lidero a equipe de desenvolvimento com suporte técnico, mentoria e revisão de código.</li>
+        <li>Levanto requisitos com clientes e traduzo regras de negócio em decisões técnicas e de arquitetura.</li>
+        <li>Estruturei o uso de IA no fluxo do time com Claude Code: skills, agents e orchestrators que automatizam revisões e tarefas repetitivas.</li>
+        <li>Desenvolvo aplicações com Next.js, React, TypeScript e PHP, e criei a arquitetura do site base em Laravel que sustenta o front-end.</li>
+        <li>Administro a infraestrutura web (CyberPanel, Vercel, DNS, SSL) e o e-mail corporativo (SMTP, autenticação e entregabilidade).</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="line"><span class="title">Desenvolvedor Front-End Júnior</span><span class="date">02/2025 – 04/2026</span></div>
+      <div class="org">Yaslip — Guarulhos, São Paulo</div>
+      <ul>
+        <li>Elevei os Core Web Vitals de 30–50 para 90–100 na migração das aplicações para Next.js, com ganho em SEO e tempo de carregamento.</li>
+        <li>Apoiei outros desenvolvedores na adoção do Next.js e na padronização das aplicações.</li>
+        <li>Mantive e evoluí mais de 20 projetos ativos, em colaboração com as equipes de design e marketing.</li>
+        <li>Construí interfaces responsivas e acessíveis, seguindo WCAG, e integrei APIs, Google Analytics e Search Console.</li>
+      </ul>
+    </div>
+
+    <h2>Projetos</h2>
+    <div class="proj">
+      <p><span class="tag">DocAnalyzer</span> — plataforma de análise de processos e documentos (PDF) assistida por IA: upload processado em fila, análise individual, resumo consolidado, pontos de atenção por severidade e chat contextual — com a decisão final sempre do profissional. Gemini isolada atrás de uma camada de provedor; JWT em cookie HttpOnly, Argon2 e validação de propriedade no backend.</p>
+      <p class="tech"><span class="tag">Tecnologias:</span> Next.js, TypeScript, NestJS, Prisma, PostgreSQL, Redis, BullMQ, Gemini API, Docker, Jest. <span class="url">github.com/AndersonMeloo/docAnalyzer</span></p>
+    </div>
+    <div class="proj">
+      <p><span class="tag">Post Automation</span> — SaaS de automação de publicação de vídeos curtos no YouTube: agendamento, gestão de canais e nichos, coleta de métricas, planos e cobrança recorrente por webhook. O vídeo é processado fora do fluxo HTTP, em microsserviço próprio com fila e transcrição local sem API paga.</p>
+      <p class="tech"><span class="tag">Tecnologias:</span> NestJS, Prisma, PostgreSQL, Stripe, Google APIs, FastAPI, Python, Redis/RQ, faster-whisper, Next.js. <span class="url">post-automation-psi.vercel.app</span></p>
+    </div>
+    <div class="proj">
+      <p><span class="tag">System Design</span> — trilha que construí para acompanhar o curso: cada conceito de sistema distribuído vira cena animada e narrada, e o exercício trava a aula seguinte.</p>
+      <p class="tech"><span class="tag">Tecnologias:</span> React, TypeScript, Vite, Framer Motion, Web Speech API, SVG. <span class="url">systemdesign-eta.vercel.app</span></p>
+    </div>
+    <div class="proj">
+      <p><span class="tag">WebAudit</span> — auditoria técnica de páginas a partir de uma URL: relatório de SEO e validação real de HTML e CSS pela W3C, com cache e deduplicação.</p>
+      <p class="tech"><span class="tag">Tecnologias:</span> Next.js, React, TypeScript, NestJS, Axios, Cheerio, W3C APIs. <span class="url">github.com/AndersonMeloo/WebAudit</span></p>
+    </div>
+
+    <h2>Formação Acadêmica</h2>
+    <div class="entry">
+      <div class="line"><span class="title">Engenharia de Software</span><span class="date">02/2025 – Em andamento</span></div>
+      <div class="org">Eniac — Centro Universitário de Excelência — Guarulhos, São Paulo</div>
+    </div>
+    <div class="entry">
+      <div class="line"><span class="title">Curso Completo de System Design — Augusto Galego (Hubla), 17 módulos</span><span class="date">Em andamento</span></div>
+    </div>
+
+    <h2>Tecnologias e Ferramentas</h2>
+    <div class="skills">
+      <p><span class="tag">IA &amp; LLMs:</span> Gemini API, prompt estruturado com saída JSON, Claude Code (skills, agents e orchestrators), faster-whisper</p>
+      <p><span class="tag">Arquitetura:</span> System Design, Design Patterns, APIs REST, monorepo, filas e processamento assíncrono, Docker</p>
+      <p><span class="tag">Front-End:</span> React, Next.js, TypeScript, JavaScript, Tailwind CSS, Styled Components, SCSS, Micro Frontends</p>
+      <p><span class="tag">Back-End &amp; Dados:</span> Node.js, NestJS, FastAPI, Python, PHP, Laravel, JWT, Argon2, PostgreSQL, Prisma, MongoDB, MySQL, Redis</p>
+      <p><span class="tag">Infra &amp; Deploy:</span> Docker, Vercel, Railway, CyberPanel, DNS, SSL, SMTP, Git, Scrum, Kanban</p>
+      <p><span class="tag">Performance &amp; Qualidade:</span> Core Web Vitals, Lighthouse, PageSpeed, Analytics, Search Console, Jest, Playwright, testes E2E, ESLint</p>
+    </div>
+
+    <h2>Idiomas</h2>
+    <div class="skills">
+      <p><span class="tag">Português:</span> nativo &nbsp;&nbsp;|&nbsp;&nbsp; <span class="tag">Inglês:</span> básico</p>
+    </div>
+
+  </body>
+</html>

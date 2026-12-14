@@ -3,26 +3,25 @@ import type { Project } from "@/types/content";
 /**
  * Projetos. `featured: true` vira uma "pasta" na pilha principal (ordem do array).
  * Os demais aparecem só como pasta na hero, abrindo o link do projeto. Imagens em /public/images/projects.
+ *
+ * Nos projetos principais, os três blocos da nota amarela são sempre
+ * Problema → Arquitetura → Decisões técnicas, lidos do README de cada repositório.
  */
 export const projects: Project[] = [
   {
-    slug: "post-automation",
-    name: "Post Automation",
-    tab: "Automação",
-    heading: "Publicação de vídeos curtos no automático, do upload ao agendamento.",
+    slug: "docanalyzer",
+    name: "DocAnalyzer",
+    tab: "IA aplicada",
+    heading: "Análise de processos e documentos com IA, sem tirar a decisão do profissional.",
     summary:
-      "Automatiza um fluxo real de publicação de vídeos curtos: envio e organização dos arquivos, agendamento no horário ideal e acompanhamento de cada post, como numa operação profissional de conteúdo.",
+      "Plataforma que recebe os PDFs de um processo, analisa cada documento com IA e consolida tudo em resumo, pontos de atenção e um chat com o contexto daquele processo. A revisão e a palavra final continuam com quem entende do assunto.",
     features: [
-      { title: "Agendamento no horário ideal", detail: "Upload, organização por nicho e publicação agendada." },
-      { title: "Métricas dinâmicas", detail: "Visualizações, curtidas e comentários de cada publicação." },
-      { title: "Áreas protegidas", detail: "Autenticação e conexão ativa com Google/YouTube." },
+      { title: "Problema", detail: "Ler lote de PDF por PDF é lento, e uma IA que decide sozinha não serve a quem responde pelo processo." },
+      { title: "Arquitetura", detail: "Monorepo Next.js + NestJS, Prisma e PostgreSQL, com upload saindo do ciclo HTTP por filas Redis/BullMQ." },
+      { title: "Decisões técnicas", detail: "Gemini isolada atrás de AiService/GeminiProvider, Argon2 com JWT em cookie HttpOnly e propriedade do dado validada no backend." },
     ],
-    tech: ["NestJS", "Prisma", "PostgreSQL", "Google APIs", "Cron", "JWT", "Docker", "Next.js", "TypeScript", "Tailwind CSS"],
-    image: { src: "/images/projects/post-automation-2026b.png", alt: "Telas do Post Automation" },
-    links: {
-      code: "https://github.com/AndersonMeloo/PostAutomation",
-      live: "https://post-automation-psi.vercel.app/",
-    },
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NestJS", "Prisma", "PostgreSQL", "Redis", "BullMQ", "Gemini API", "Docker", "Jest"],
+    links: { code: "https://github.com/AndersonMeloo/docAnalyzer" },
     featured: true,
   },
   {
@@ -31,11 +30,11 @@ export const projects: Project[] = [
     tab: "System Design",
     heading: "Aulas animadas e narradas de System Design, com avanço por acerto.",
     summary:
-      "Uma trilha de 17 módulos e 72 aulas em que cada conceito vira uma cena animada com narração em português. Os exercícios no fim de cada aula travam a próxima até a resposta certa, então o progresso acompanha o entendimento.",
+      "Trilha com 17 módulos e 72 aulas em que cada conceito de sistema distribuído vira uma cena animada, narrada em português. Construí para acompanhar o Curso Completo de System Design, do Augusto Galego, que estou fazendo.",
     features: [
-      { title: "Aulas animadas", detail: "Cada etapa vira uma cena com nós, pacotes e métricas." },
-      { title: "Narração em português", detail: "A aula é lida frase a frase, com legenda e velocidade ajustável." },
-      { title: "Avanço por acerto", detail: "A próxima aula só abre depois dos exercícios da anterior." },
+      { title: "Problema", detail: "Conceito de sistema distribuído lido no texto não gruda: falta ver o dado se movendo entre as peças." },
+      { title: "Arquitetura", detail: "Cada aula é uma lista de etapas declarativas, e um motor de cenas em SVG anima nós, ligações e pacotes entre elas." },
+      { title: "Decisões técnicas", detail: "Narração pela Web Speech API do próprio navegador, progresso no localStorage e exercício travando a aula seguinte." },
     ],
     tech: ["React", "TypeScript", "Vite", "Framer Motion", "Web Speech API", "SVG", "localStorage"],
     image: { src: "/images/projects/SystemDesign.png", alt: "Tela inicial do System Design: plano de voo, progresso e os módulos" },
@@ -46,18 +45,38 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "post-automation",
+    name: "Post Automation",
+    tab: "Automação",
+    heading: "Publicação de vídeos curtos no automático, do upload ao agendamento.",
+    summary:
+      "SaaS que automatiza a publicação de Shorts no YouTube: o vídeo entra, o backend cuida da fila, publica na hora certa e o painel mostra o que foi ao ar, com métricas, planos e cobrança recorrente.",
+    features: [
+      { title: "Problema", detail: "Publicar em escala vira trabalho manual: subir arquivo, lembrar do horário e conferir post a post." },
+      { title: "Arquitetura", detail: "API NestJS com Prisma e PostgreSQL, painel Next.js e um microsserviço FastAPI que processa vídeo fora do fluxo, puxando job de fila Redis/RQ." },
+      { title: "Decisões técnicas", detail: "Transcrição local com faster-whisper, sem API paga; Google APIs com Passport e JWT no canal; Stripe por webhook na cobrança." },
+    ],
+    tech: ["NestJS", "Prisma", "PostgreSQL", "Stripe", "Google APIs", "JWT", "FastAPI", "Python", "Redis/RQ", "faster-whisper", "Docker", "Next.js", "TypeScript", "Tailwind CSS"],
+    image: { src: "/images/projects/post-automation-2026b.png", alt: "Telas do Post Automation" },
+    links: {
+      code: "https://github.com/AndersonMeloo/PostAutomation",
+      live: "https://post-automation-psi.vercel.app/",
+    },
+    featured: true,
+  },
+  {
     slug: "webaudit",
     name: "WebAudit",
     tab: "Auditoria web",
     heading: "Auditoria técnica de páginas: SEO, HTML e CSS a partir de uma URL.",
     summary:
-      "Coleta o conteúdo de qualquer endereço e valida SEO, HTML e CSS, simulando uma análise profissional de qualidade e conformidade, com uma visão clara da saúde técnica da página.",
+      "Recebe qualquer endereço, baixa a página e devolve um relatório com problemas de SEO e os erros de validação de HTML e CSS apontados pelos validadores oficiais da W3C.",
     features: [
-      { title: "Score de SEO", detail: "Problemas, nível de severidade e sugestões de correção." },
-      { title: "Validadores da W3C", detail: "Validação real de HTML e CSS integrada ao backend." },
-      { title: "Cache e paralelismo", detail: "Cache em memória e processamento paralelo das análises." },
+      { title: "Problema", detail: "A saúde técnica de uma página fica espalhada entre várias ferramentas, cada uma com seu relatório." },
+      { title: "Arquitetura", detail: "API NestJS com módulos separados por responsabilidade: fetcher, parser, motor de regras de SEO e validadores." },
+      { title: "Decisões técnicas", detail: "Validação real na W3C em vez de heurística local, com cache em memória e deduplicação para não repetir trabalho." },
     ],
-    tech: ["Next.js", "React", "TypeScript", "NestJS", "Axios", "W3C APIs", "Cheerio"],
+    tech: ["Next.js", "React", "TypeScript", "NestJS", "Axios", "Cheerio", "W3C APIs", "class-validator"],
     image: { src: "/images/projects/WebAudit.png", alt: "Telas do WebAudit em notebook e celulares" },
     links: { code: "https://github.com/AndersonMeloo/WebAudit" },
     featured: true,

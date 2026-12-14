@@ -13,7 +13,7 @@ test.describe("estrutura", () => {
     for (const id of ["inicio", "habilidades", "na-pratica", "projetos", "experiencia", "github", "sobre", "contato"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
-    await expect(page.locator("#projetos article")).toHaveCount(4);
+    await expect(page.locator("#projetos article")).toHaveCount(5);
     expect(errors).toEqual([]);
   });
 
@@ -256,7 +256,7 @@ test("grade de apps: especialidades em uma fileira, terminando em System Design"
   const scope = page.locator(isDesktop(page) ? ".hero-motion" : "[data-hero-mobile]");
   const items = scope.locator("[data-app-grid] li");
   const titles = await items.evaluateAll((ls) => ls.map((l) => l.getAttribute("title")));
-  expect(titles).toEqual(["TypeScript", "React", "Next.js", "NestJS", "Full Stack Engineer", "System Design"]);
+  expect(titles).toEqual(["TypeScript", "React", "Next.js", "NestJS", "Full Stack", "System Design"]);
   const tops = await items.evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1); // todos na mesma fileira
   await expect(scope.locator("[data-app-grid] a")).toHaveCount(0); // ícones sem link
