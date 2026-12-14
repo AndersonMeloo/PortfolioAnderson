@@ -87,7 +87,7 @@ export const projects: Project[] = [
     tab: "Catálogo",
     heading: "Catálogo de superesportivos com cadastro e gestão de anúncios.",
     summary:
-      "Um catálogo de carros superesportivos onde é possível cadastrar veículos com imagem e informações detalhadas, reproduzindo um cenário próximo ao de plataformas automotivas reais.",
+      "O primeiro site que desenvolvi, e que fica aqui como marco de onde comecei: um catálogo de carros superesportivos onde é possível cadastrar veículos com imagem e informações detalhadas.",
     features: [
       { title: "Cadastro com imagem", detail: "Veículos com foto e informações detalhadas." },
       { title: "Controle dos dados", detail: "Adicionar, visualizar e remover registros." },

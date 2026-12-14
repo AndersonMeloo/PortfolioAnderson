@@ -35,7 +35,7 @@ export function AboutWindow() {
           <div>
             <p className={label}>Agora</p>
             <Paragraphs text={profile.about.now} />
-            <FutureToggle className={label}>{profile.about.future}</FutureToggle>
+            <FutureToggle>{profile.about.future}</FutureToggle>
           </div>
         </div>
       </div>
