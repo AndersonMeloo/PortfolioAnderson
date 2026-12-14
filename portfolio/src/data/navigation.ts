@@ -28,11 +28,16 @@ export interface DesktopFolderItem {
   href?: string;
 }
 
-/** Pastas do "desktop" da hero (coluna da direita). */
+/**
+ * Pastas do "desktop" da hero (coluna da direita).
+ * As pastas "em breve" estão escondidas: descomente conforme os projetos forem saindo.
+ * A coluna continua reservando a altura de `FOLDER_SLOTS` pastas (Hero.tsx), então a
+ * grade de apps não se mexe ao mostrar ou esconder as de baixo.
+ */
 export const desktopFolders: DesktopFolderItem[] = [
   { label: "System Design", href: "/system-design" },
-  {}, // em breve
-  {}, // em breve
-  {}, // em breve
-  {}, // em breve
+  // {}, // em breve
+  // {}, // em breve
+  // {}, // em breve
+  // {}, // em breve
 ];

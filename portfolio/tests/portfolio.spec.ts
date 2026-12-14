@@ -200,8 +200,8 @@ test.describe("pastas da hero", () => {
     const scope = page.locator(isDesktop(page) ? ".hero-motion" : "[data-hero-mobile]");
     const sd = scope.locator('a[href="/system-design"]:has(svg[viewBox="0 0 64 52"])'); // a pasta (não o ícone da grade)
     await expect(sd).toHaveAttribute("href", "/system-design");
-    // As outras 4 aparecem só como "Em breve", sem nome de projeto e sem link.
-    await expect(scope.getByRole("img", { name: "Projeto em breve" })).toHaveCount(4);
+    // As pastas "Em breve" estão escondidas: só a de System Design aparece.
+    await expect(scope.getByRole("img", { name: "Projeto em breve" })).toHaveCount(0);
     for (const name of ["WebAudit", "Supers Esportivos", "E-commerce"]) {
       await expect(scope.getByText(name)).toHaveCount(0);
     }

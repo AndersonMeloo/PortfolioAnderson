@@ -24,6 +24,9 @@ const folderVars = (n: number) =>
 const folderTop = (i: number) => `calc(var(--folder-top) + ${i} * var(--folder-step))`;
 
 const folders = desktopFolders;
+// A coluna da direita guarda sempre espaço para 5 pastas, mesmo com as "em breve"
+// escondidas: assim a grade de apps fica no mesmo lugar nas duas situações.
+const FOLDER_SLOTS = Math.max(folders.length, 5);
 
 /** Item posicionado e arrastável do "desktop". */
 function Slot({ style, children }: { style: CSSProperties; children: ReactNode }) {
@@ -55,7 +58,7 @@ export function Hero() {
       {/* Desktop: área de trabalho estilo macOS */}
       <HeroMotion
         className="relative hidden h-[100dvh] min-h-[720px] overflow-hidden md:block"
-        style={folderVars(folders.length)}
+        style={folderVars(FOLDER_SLOTS)}
       >
         <MenuBar />
 
@@ -81,7 +84,7 @@ export function Hero() {
           </Slot>
         ))}
 
-        <Slot style={{ top: `calc(${folderTop(folders.length)} + 12px)`, right: 48 }}>
+        <Slot style={{ top: `calc(${folderTop(FOLDER_SLOTS)} + 12px)`, right: 48 }}>
           <AppGridWidget />
         </Slot>
 
