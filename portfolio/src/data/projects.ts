@@ -26,6 +26,26 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "system-design",
+    name: "System Design",
+    tab: "System Design",
+    heading: "Aulas animadas e narradas de System Design, com avanço por acerto.",
+    summary:
+      "Uma trilha de 17 módulos e 72 aulas em que cada conceito vira uma cena animada com narração em português. Os exercícios no fim de cada aula travam a próxima até a resposta certa, então o progresso acompanha o entendimento.",
+    features: [
+      { title: "Aulas animadas", detail: "Cada etapa vira uma cena com nós, pacotes e métricas." },
+      { title: "Narração em português", detail: "A aula é lida frase a frase, com legenda e velocidade ajustável." },
+      { title: "Avanço por acerto", detail: "A próxima aula só abre depois dos exercícios da anterior." },
+    ],
+    tech: ["React", "TypeScript", "Vite", "Framer Motion", "Web Speech API", "SVG", "localStorage"],
+    image: { src: "/images/projects/SystemDesign.png", alt: "Tela inicial do System Design: plano de voo, progresso e os módulos" },
+    links: {
+      code: "https://github.com/AndersonMeloo/SystemDesign",
+      live: "https://systemdesign-eta.vercel.app/",
+    },
+    featured: true,
+  },
+  {
     slug: "webaudit",
     name: "WebAudit",
     tab: "Auditoria web",
@@ -40,23 +60,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "React", "TypeScript", "NestJS", "Axios", "W3C APIs", "Cheerio"],
     image: { src: "/images/projects/WebAudit.png", alt: "Telas do WebAudit em notebook e celulares" },
     links: { code: "https://github.com/AndersonMeloo/WebAudit" },
-    featured: true,
-  },
-  {
-    slug: "clima-tempo",
-    name: "Clima Tempo",
-    tab: "Clima",
-    heading: "Condições climáticas em tempo real, buscando por cidade.",
-    summary:
-      "Consulta o clima de forma simples e intuitiva, com respostas rápidas e uma experiência fluida, simulando o funcionamento de plataformas reais de previsão do tempo.",
-    features: [
-      { title: "Busca por cidade", detail: "Encontre qualquer cidade e veja o clima na hora." },
-      { title: "Dados ao vivo", detail: "Temperatura atual, velocidade e direção do vento." },
-      { title: "Horário local", detail: "Hora da cidade consultada, apresentada com clareza." },
-    ],
-    tech: ["Next.js", "TypeScript", "Node.js", "Tailwind", "Docker", "Python", "JWT"],
-    image: { src: "/images/projects/ClimaTempo.png", alt: "Telas do Clima Tempo" },
-    links: { code: "https://github.com/AndersonMeloo/OpenMeteo" },
     featured: true,
   },
   {

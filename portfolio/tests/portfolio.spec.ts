@@ -202,7 +202,7 @@ test.describe("pastas da hero", () => {
     await expect(sd).toHaveAttribute("href", "/system-design");
     // As outras 4 aparecem só como "Em breve", sem nome de projeto e sem link.
     await expect(scope.getByRole("img", { name: "Projeto em breve" })).toHaveCount(4);
-    for (const name of ["WebAudit", "Clima Tempo", "Supers Esportivos", "E-commerce"]) {
+    for (const name of ["WebAudit", "Supers Esportivos", "E-commerce"]) {
       await expect(scope.getByText(name)).toHaveCount(0);
     }
   });
